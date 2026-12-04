@@ -3651,23 +3651,42 @@ textarea {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  height: 54px;
-  padding: 0 var(--agent-s5);
+  min-height: 47px;
+  padding: 4px var(--agent-s4);
   background: var(--agent-surface);
   border-bottom: var(--agent-hair-strong);
 }
 
 .agent-app .agent-brand {
   display: flex;
-  align-items: baseline;
+  min-width: 0;
+  align-items: center;
   gap: var(--agent-s2);
 }
 
+.agent-app .agent-brand-logo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  overflow: hidden;
+  border: var(--agent-hair);
+  border-radius: 50%;
+  background: var(--agent-signal-wash);
+}
+
+.agent-app .agent-brand-logo img {
+  display: block;
+  object-fit: contain;
+}
+
 .agent-app .agent-wordmark {
-  font-family: var(--agent-font-mono);
-  font-weight: 600;
-  font-size: 0.95rem;
-  letter-spacing: 0.22em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+  font-size: var(--agent-t-lg);
   color: var(--agent-ink);
 }
 

@@ -46,7 +46,10 @@ function AgentHeader({ meta, rawOpen, onToggleRaw }: AgentHeaderProps) {
   return (
     <header className="agent-header">
       <div className="agent-brand">
-        <span className="agent-wordmark">智机顾问 . RoboAdvisor</span>
+        <span className="agent-brand-logo">
+          <img src={`${import.meta.env.BASE_URL}robo-advisor-logo.png`} width={32} height={32} alt="" />
+        </span>
+        <span className="agent-wordmark">智机顾问 · RoboAdvisor</span>
       </div>
 
       <div className="agent-header-center">
