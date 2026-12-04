@@ -5452,8 +5452,7 @@ textarea {
   .agent-app .agent-admin-btn,
   .agent-app .agent-brand-tag,
   .agent-app .agent-brand-sep,
-  .agent-app .agent-badge-model,
-  .agent-app .agent-head-btn[data-github] {
+  .agent-app .agent-badge-model {
     display: none;
   }
 
