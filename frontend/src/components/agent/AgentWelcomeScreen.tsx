@@ -216,7 +216,7 @@ export function AgentWelcomeScreen() {
               {STEPS.map(([glyph, name, desc]) => (
                 <span key={glyph} className="agent-empty-step">
                   <span className="agent-empty-step-head">
-                    {/* 答复那一格的字符跟着卡里的答复节点转橙 图例与被解释的东西不许两个颜色 */}
+                    {/* 图例与时间线复用答复节点的强调色 */}
                     <span
                       className="agent-empty-step-glyph"
                       data-answer={glyph === "▮" ? "true" : undefined}
