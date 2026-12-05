@@ -3801,6 +3801,17 @@ textarea {
   font-size: var(--agent-t-xs);
 }
 
+.agent-app .agent-admin-link {
+  background: var(--agent-sunk);
+  color: var(--agent-signal-ink);
+}
+
+.agent-app .agent-admin-link:hover {
+  border-color: var(--agent-signal);
+  background: var(--agent-signal-wash);
+  color: var(--agent-signal-ink);
+}
+
 .agent-app .agent-rail {
   display: flex;
   flex-direction: column;
@@ -3878,26 +3889,6 @@ textarea {
   margin-top: 1px;
   font-size: var(--agent-t-xs);
   color: var(--agent-rail-muted);
-}
-
-/* 后台入口：静默胶囊 只对 admin 出现 上下间距由 .agent-quick 的 gap 给 */
-.agent-app .agent-admin-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px var(--agent-s3);
-  border: 1px solid var(--agent-rail-edge);
-  border-radius: 999px;
-  background: transparent;
-  font-size: var(--agent-t-xs);
-  font-weight: 600;
-  color: var(--agent-rail-text);
-  transition: background 0.12s, border-color 0.12s;
-}
-
-.agent-app .agent-admin-btn:hover {
-  background: var(--agent-sunk);
-  border-color: var(--agent-grid-strong);
 }
 
 /* 搜索卡：输入即过滤 ⌘K 聚焦 批量入口并在标题行右端 */
@@ -5401,7 +5392,6 @@ textarea {
     max-height: 22vh;
   }
 
-  .agent-app .agent-admin-btn,
   .agent-app .agent-brand-tag,
   .agent-app .agent-brand-sep,
   .agent-app .agent-badge-model {
@@ -5422,6 +5412,29 @@ textarea {
 
   .agent-app .agent-composer-box {
     padding: var(--agent-s3);
+  }
+}
+
+@media (max-width: 600px) {
+  .agent-app .agent-header {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--agent-s1) var(--agent-s2);
+    padding: var(--agent-s2) var(--agent-s3);
+  }
+
+  .agent-app .agent-header-right {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .agent-app .agent-header-center {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: start;
+  }
+
+  .agent-app .agent-head-btn {
+    padding-inline: var(--agent-s2);
   }
 }
 

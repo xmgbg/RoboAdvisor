@@ -8,7 +8,6 @@ import {
   Pencil,
   Plus,
   Search,
-  Settings,
   Trash2
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
@@ -194,16 +193,6 @@ export function AgentSidebar() {
             <span className="agent-new-sub">从空白开始</span>
           </span>
         </button>
-        {user?.role === "admin" ? (
-          <button
-            type="button"
-            className="agent-admin-btn"
-            onClick={() => window.open("/admin", "_blank")}
-          >
-            <Settings className="h-3.5 w-3.5" strokeWidth={2} />
-            管理后台
-          </button>
-        ) : null}
       </div>
 
       {/* 搜索卡：输入即过滤 ⌘K 聚焦 批量入口并在标题行右端 */}
@@ -384,7 +373,7 @@ export function AgentSidebar() {
                 )}
               </span>
               <span className="agent-account-name">{displayName}</span>
-              {user?.role === "admin" ? <span className="agent-account-role">管理员</span> : null}
+              {user?.role === "admin" ? <span className="agent-account-role">超级管理员</span> : null}
               <MoreHorizontal className="agent-account-more h-4 w-4" />
             </button>
           </DropdownMenuTrigger>

@@ -1,8 +1,10 @@
 import * as React from "react";
+import { Settings } from "lucide-react";
 
 import { AgentRawLog } from "@/components/agent/AgentRawLog";
 import { AgentSidebar } from "@/components/agent/AgentSidebar";
 import { getAgentMeta } from "@/services/agentService";
+import { useAuthStore } from "@/stores/authStore";
 import type { AgentEngineMeta } from "@/types/agent";
 
 export type AgentMetaState =
@@ -40,6 +42,7 @@ interface AgentHeaderProps {
 }
 
 function AgentHeader({ meta, rawOpen, onToggleRaw }: AgentHeaderProps) {
+  const isAdmin = useAuthStore((state) => state.user?.role === "admin");
   const badgeName =
     meta.status === "online" ? meta.meta.framework : meta.status === "probing" ? "探测中" : "离线";
 
@@ -68,6 +71,12 @@ function AgentHeader({ meta, rawOpen, onToggleRaw }: AgentHeaderProps) {
       </div>
 
       <div className="agent-header-right">
+        {isAdmin && (
+          <a className="agent-head-btn agent-admin-link" href="/admin" target="_blank" rel="noopener noreferrer">
+            <Settings size={14} aria-hidden="true" />
+            管理后台
+          </a>
+        )}
         <button
           type="button"
           className="agent-head-btn"
