@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Eye, EyeOff, Lock, User } from "lucide-react";
+import { Eye, EyeOff } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 import archiveRobot from "@/assets/login/archive-robot.webp";
@@ -14,21 +14,20 @@ export function LoginPage() {
   const { login, isLoading } = useAuthStore();
   const [showPassword, setShowPassword] = React.useState(false);
   const [remember, setRemember] = React.useState(true);
-  const [form, setForm] = React.useState({ username: "admin", password: "admin" });
   const [error, setError] = React.useState<string | null>(null);
 
-  const handleSubmit = async (event: React.FormEvent) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setError(null);
-    if (!form.username.trim() || !form.password.trim()) {
+    const fields = new FormData(event.currentTarget);
+    const username = String(fields.get("username") ?? "").trim();
+    const password = String(fields.get("password") ?? "").trim();
+    if (!username || !password) {
       setError("请输入用户名和密码。");
       return;
     }
     try {
-      await login(form.username.trim(), form.password.trim());
-      if (!remember) {
-        // 如需仅在内存中保存登录态，可在此扩展。
-      }
+      await login(username, password);
       navigate("/chat");
     } catch (err) {
       setError((err as Error).message || "登录失败，请稍后重试。");
@@ -48,61 +47,45 @@ export function LoginPage() {
         <p className={styles.slogan}>你来问 我来翻</p>
       </div>
       <div className={styles.panel}>
-        <div className="mb-6">
-          <p className="font-display text-2xl font-semibold">欢迎回来</p>
-          <p className="mt-1 text-sm text-muted-foreground">
-            登录后继续你的检索增强对话。
-          </p>
-        </div>
-        <form className="space-y-4" onSubmit={handleSubmit}>
-          <div className="space-y-2">
-            <label className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-              用户名
-            </label>
-            <div className="relative">
-              <User className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-              <Input
-                placeholder="请输入用户名"
-                value={form.username}
-                onChange={(event) => setForm((prev) => ({ ...prev, username: event.target.value }))}
-                className="pl-10"
-                autoComplete="username"
-              />
-            </div>
+        <h1 className={styles.title}>登录工作台</h1>
+        <form className={styles.form} onSubmit={handleSubmit}>
+          <div className={styles.field}>
+            <label htmlFor="login-username">用户名</label>
+            <Input
+              id="login-username"
+              name="username"
+              placeholder="请输入用户名"
+              className={styles.input}
+              autoComplete="username"
+            />
           </div>
-          <div className="space-y-2">
-            <label className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-              密码
-            </label>
-            <div className="relative">
-              <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          <div className={styles.field}>
+            <label htmlFor="login-password">密码</label>
+            <div className={styles.password}>
               <Input
+                id="login-password"
+                name="password"
                 type={showPassword ? "text" : "password"}
                 placeholder="请输入密码"
-                value={form.password}
-                onChange={(event) => setForm((prev) => ({ ...prev, password: event.target.value }))}
-                className="pl-10 pr-10"
+                className={styles.input}
                 autoComplete="current-password"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword((prev) => !prev)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+                className={styles.passwordToggle}
                 aria-label="显示或隐藏密码"
               >
                 {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               </button>
             </div>
           </div>
-          <div className="flex items-center justify-between text-sm">
-            <label className="flex items-center gap-2 text-muted-foreground">
-              <Checkbox checked={remember} onCheckedChange={(value) => setRemember(Boolean(value))} />
-              记住我
-            </label>
-            <span className="text-xs text-muted-foreground">账号由管理员初始化</span>
+          <div className={styles.remember}>
+            <Checkbox id="login-remember" className={styles.checkbox} checked={remember} onCheckedChange={(value) => setRemember(value === true)} />
+            <label htmlFor="login-remember">记住我</label>
           </div>
           {error ? <p className="text-sm text-destructive">{error}</p> : null}
-          <Button type="submit" className="w-full" disabled={isLoading}>
+          <Button type="submit" className={styles.submit} disabled={isLoading}>
             {isLoading ? "正在登录..." : "登录"}
           </Button>
         </form>
