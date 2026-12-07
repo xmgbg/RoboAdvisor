@@ -174,27 +174,6 @@ export function AgentSidebar() {
 
   return (
     <aside className="agent-rail">
-      {/* 栏首：主动作卡本身就是卡 外面不再套一层「快速开始」壳 顶栏字标就在正上方 */}
-      <div className="agent-quick">
-        <button
-          type="button"
-          className="agent-new-btn"
-          onClick={() => {
-            exitSelect();
-            startNewChat();
-            navigate("/chat");
-          }}
-        >
-          <span className="agent-new-icon" aria-hidden="true">
-            <Plus className="h-4 w-4" strokeWidth={2.25} />
-          </span>
-          <span className="agent-new-text">
-            <span className="agent-new-title">新建会话</span>
-            <span className="agent-new-sub">从空白开始</span>
-          </span>
-        </button>
-      </div>
-
       {/* 搜索卡：输入即过滤 ⌘K 聚焦 批量入口并在标题行右端 */}
       <div className="agent-search-card">
         <div className="agent-search-head">
@@ -229,6 +208,24 @@ export function AgentSidebar() {
           {query ? null : <span className="agent-search-kbd">{kbdHint}</span>}
         </div>
       </div>
+
+      <button
+        type="button"
+        className="agent-new-btn"
+        onClick={() => {
+          exitSelect();
+          startNewChat();
+          navigate("/chat");
+        }}
+      >
+        <span className="agent-new-icon" aria-hidden="true">
+          <Plus className="h-4 w-4" strokeWidth={2.25} />
+        </span>
+        <span className="agent-new-text">
+          <span className="agent-new-title">新建会话</span>
+          <span className="agent-new-sub">从空白开始</span>
+        </span>
+      </button>
 
       <section className="agent-sessions">
         <div className="agent-session-wrap">

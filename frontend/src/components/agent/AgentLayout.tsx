@@ -12,7 +12,7 @@ export type AgentMetaState =
   | { status: "online"; meta: AgentEngineMeta }
   | { status: "offline"; message: string };
 
-// 进页拉一次 /agent/v1/meta 点亮徽标与框架信息块
+// 进入对话页时读取引擎配置中的模型名。
 function useAgentMeta(): AgentMetaState {
   const [state, setState] = React.useState<AgentMetaState>({ status: "probing" });
 
@@ -43,31 +43,25 @@ interface AgentHeaderProps {
 
 function AgentHeader({ meta, rawOpen, onToggleRaw }: AgentHeaderProps) {
   const isAdmin = useAuthStore((state) => state.user?.role === "admin");
-  const badgeName =
-    meta.status === "online" ? meta.meta.framework : meta.status === "probing" ? "探测中" : "离线";
+  const modelLabel =
+    meta.status === "online" ? meta.meta.model || "未配模型" : meta.status === "probing" ? "读取模型中" : "连接失败";
 
   return (
     <header className="agent-header">
+      <span
+        className="agent-badge-model"
+        data-status={meta.status}
+        title={meta.status === "offline" ? meta.message : modelLabel}
+        role="status"
+      >
+        {modelLabel}
+      </span>
+
       <div className="agent-brand">
         <span className="agent-brand-logo">
           <img src={`${import.meta.env.BASE_URL}robo-advisor-logo.png`} width={32} height={32} alt="" />
         </span>
-        <span className="agent-wordmark">智机顾问 · RoboAdvisor</span>
-      </div>
-
-      <div className="agent-header-center">
-        <span className="agent-badge">
-          <span className="agent-dot" data-status={meta.status} aria-hidden="true" />
-          <span className="agent-badge-name">{badgeName}</span>
-        </span>
-        {meta.status === "online" ? (
-          <span className="agent-badge-model">{meta.meta.model || "未配模型"}</span>
-        ) : null}
-        {meta.status === "offline" ? (
-          <span className="agent-badge-err" title={meta.message}>
-            连接失败
-          </span>
-        ) : null}
+        <span className="agent-wordmark">智机顾问</span>
       </div>
 
       <div className="agent-header-right">
