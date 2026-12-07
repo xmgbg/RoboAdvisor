@@ -14,17 +14,21 @@
 .hero {
   position: relative;
   overflow: hidden;
-  background: #d5e6ff;
+  background: #d4e4fe;
   padding-inline: clamp(24px, 3.889vw, 64px);
 }
 
 .artwork {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
+  bottom: 0;
+  left: 50%;
+  width: min(92%, 700px, 86vh);
+  height: auto;
+  transform: translateX(-50%);
+  mask-image:
+    linear-gradient(to bottom, transparent, #000 19%),
+    linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+  mask-composite: intersect;
 }
 
 .brand {
@@ -42,7 +46,9 @@
   display: grid;
   width: 35px;
   height: 35px;
+  flex: none;
   place-items: center;
+  overflow: hidden;
   border: 1px solid #c4daf7;
   border-radius: 50%;
   background: #fff;
@@ -151,4 +157,16 @@
 
 .form .submit:hover {
   background: #194ca2;
+}
+
+.form :is(.input, .passwordToggle, .checkbox, .submit):focus-visible {
+  outline: 2px solid var(--login-blue);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.error {
+  color: #a4262c;
+  font-size: 14px;
+  overflow-wrap: anywhere;
 }

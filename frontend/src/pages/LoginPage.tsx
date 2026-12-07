@@ -18,6 +18,8 @@ export function LoginPage() {
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (useAuthStore.getState().isLoading) return;
+
     setError(null);
     const fields = new FormData(event.currentTarget);
     const username = String(fields.get("username") ?? "").trim();
@@ -74,9 +76,10 @@ export function LoginPage() {
                 type="button"
                 onClick={() => setShowPassword((prev) => !prev)}
                 className={styles.passwordToggle}
-                aria-label="显示或隐藏密码"
+                aria-label={showPassword ? "隐藏密码" : "显示密码"}
+                aria-controls="login-password"
               >
-                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                {showPassword ? <EyeOff className="h-4 w-4" aria-hidden /> : <Eye className="h-4 w-4" aria-hidden />}
               </button>
             </div>
           </div>
@@ -84,7 +87,7 @@ export function LoginPage() {
             <Checkbox id="login-remember" className={styles.checkbox} checked={remember} onCheckedChange={(value) => setRemember(value === true)} />
             <label htmlFor="login-remember">记住我</label>
           </div>
-          {error ? <p className="text-sm text-destructive">{error}</p> : null}
+          {error ? <p className={styles.error} role="alert">{error}</p> : null}
           <Button type="submit" className={styles.submit} disabled={isLoading}>
             {isLoading ? "正在登录..." : "登录"}
           </Button>
