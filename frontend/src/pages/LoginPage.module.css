@@ -1,0 +1,63 @@
+.page {
+  --login-ink: #152e4a;
+  --login-blue: #205dc1;
+  --login-title-top: clamp(108px, 18.625vh, 180px);
+
+  display: grid;
+  grid-template-columns: 51.9444% minmax(0, 1fr);
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #fff;
+  color: var(--login-ink);
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: #d5e6ff;
+  padding-inline: clamp(24px, 3.889vw, 64px);
+}
+
+.artwork {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.brand {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: clamp(24px, 5.5vh, 44px);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.brandLogo {
+  display: grid;
+  width: 35px;
+  height: 35px;
+  place-items: center;
+  border: 1px solid #c4daf7;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.slogan {
+  position: relative;
+  margin-top: calc(var(--login-title-top) - clamp(24px, 5.5vh, 44px) - 35px);
+  font-size: clamp(28px, 2.778vw, 40px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.panel {
+  width: min(366px, calc(100% - 48px));
+  margin-inline: auto;
+  padding-block: calc(var(--login-title-top) + 6px) 48px;
+}

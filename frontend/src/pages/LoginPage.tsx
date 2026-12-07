@@ -2,10 +2,12 @@ import * as React from "react";
 import { Eye, EyeOff, Lock, User } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
+import archiveRobot from "@/assets/login/archive-robot.webp";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useAuthStore } from "@/stores/authStore";
+import styles from "./LoginPage.module.css";
 
 export function LoginPage() {
   const navigate = useNavigate();
@@ -34,9 +36,18 @@ export function LoginPage() {
   };
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center px-4">
-      <div className="absolute inset-0 bg-gradient-to-br from-slate-50 via-blue-50/50 to-blue-100 dark:from-slate-950 dark:via-slate-900 dark:to-slate-900" />
-      <div className="relative z-10 w-full max-w-md rounded-3xl border border-border/70 bg-background/80 p-8 shadow-soft backdrop-blur">
+    <main className={styles.page}>
+      <div className={styles.hero}>
+        <img className={styles.artwork} src={archiveRobot} width={748} height={800} alt="" />
+        <div className={styles.brand}>
+          <span className={styles.brandLogo}>
+            <img src={`${import.meta.env.BASE_URL}robo-advisor-logo.png`} width={32} height={32} alt="" />
+          </span>
+          智机顾问
+        </div>
+        <p className={styles.slogan}>你来问 我来翻</p>
+      </div>
+      <div className={styles.panel}>
         <div className="mb-6">
           <p className="font-display text-2xl font-semibold">欢迎回来</p>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -96,6 +107,6 @@ export function LoginPage() {
           </Button>
         </form>
       </div>
-    </div>
+    </main>
   );
 }
